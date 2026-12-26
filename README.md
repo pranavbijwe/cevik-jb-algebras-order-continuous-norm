@@ -41,7 +41,10 @@ All checks are exact, offline, and reproducible.
 | Exact witnesses | `non_lattice_trap` in $`M_2(\mathbb{Z})`$, `non_JB_witness` on $`\mathbb{R} \oplus \ell^1_2`$ | Proved by `decide` |
 | Exact rational verifier | `verify/verify_cevik.py`, pure `fractions.Fraction`, zero floats | PASS in < 1 s: 9 positive + 10 Red-Beam controls |
 
-**Lean scope transparency.** The standalone Lean 4.37.1 file formally verifies the finite-dimensional and algebraic pillars: the spin-factor Jordan identities, Lorentz cone closure/transitivity and squared Cauchy bound, finite direct-sum max-norm order-continuity lemmas, the arbitrary-$`n`$ rank-one injectivity lemma, and the exact non-lattice and non-JB witnesses. The infinite-dimensional JB/JBW-algebra steps in `PROOF.md` rely on standard theory: Hanche-Olsen–Størmer, *Jordan Operator Algebras* (Pitman, 1984), specifically HOS 3.2.4, 3.4.3, 3.5.4, 3.6.2, 4.3.6, 4.4.3, 4.6.2, 4.6.4, 7.2.2, 7.5.11, and the Edwards open-projection theorem (Edwards, *Multipliers of JB-algebras*, Math. Ann. 249 (1980), 265–272; Neal, J. Funct. Anal. 173 (2000), 284–307) together with the atomic Type I JBW-factor classification. These infinite-dimensional results are not formalized in the standalone Lean file.
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/CevikJBOrderContinuous.lean`, zero Mathlib):** defines finite sums, dot products, symmetric matrices, quadratic forms, and rank-one matrices over `Fin n → Int`, and proves the arbitrary-$`n`$ rank-one injectivity lemma (`qf_pos_of_eq_matVec`, `matVec_orth_zero`, `rank_one_inj`), the spin-factor Jordan algebra `Spin3` (`spinMul_comm`, `spinMul_one`, `spin_jordan`), Lorentz cone closure/transitivity and squared Cauchy/norm bounds (`cauchy3`, `cone_add`, `cone_trans`, `lorentz_bound`, `spin_norm_axiom`), finite direct-sum max-norm order-continuity lemmas for arbitrary finite index (`le_maxFin`, `maxFin_le`, `maxFin_eq_zero`, `maxFin_mono`, `maxFin_coord_bound`, `maxFin_eventually_zero`), and the exact non-lattice and non-JB witnesses (`non_lattice_trap` in $`M_2(\mathbb{Z})`$, `non_JB_witness` on $`\mathbb{R} \oplus \ell^1_2`$).
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** define infinite-dimensional unital JB-algebras, JBW-algebras, the bidual $`A^{**}`$, order-continuous norms, approximate units, pure states, Topping–Battaglia annihilators, or the infinite-dimensional classification steps in [`PROOF.md`](PROOF.md) (Lemma 1, Corollaries 2–3, Lemma 4, and Cases 1–2 citing Hanche-Olsen–Størmer 3.2.4, 3.4.3, 3.5.4, 3.6.2, 4.3.6, 4.4.3, 4.6.2, 4.6.4, 7.2.2, 7.5.11, Edwards' open-projection theorem, and the atomic Type I JBW-factor classification). Those infinite-dimensional functional-analytic steps are proved in [`PROOF.md`](PROOF.md), and finite-dimensional sanity and Red-Beam controls are verified in [`verify/verify_cevik.py`](verify/verify_cevik.py).
 
 ## Reproduce
 
@@ -55,7 +58,7 @@ This runs the deterministic Lean 4 audit (strict warnings, `autoImplicit false`,
 
 - `PROOF.md` — complete publication-grade proof of the theorem.
 - `README.md` — overview, verbatim statement, proof summary, verification table.
-- `lean/CevikJBOrderContinuous.lean` — zero-Mathlib Lean 4.37.1 formalization.
+- `lean/CevikJBOrderContinuous.lean` — zero-Mathlib Lean 4.37.1 formalization of finite/algebraic pillars.
 - `verify/verify_cevik.py` — exact `fractions.Fraction` standalone verifier (9 positive + 10 Red-Beam controls).
 - `verify/audit_lean.py` — deterministic Lean audit tool.
 - `verify/replay.sh` — one-command replay.
@@ -66,9 +69,9 @@ This repository was produced by a human-directed AI workflow.
 
 - **Human author and maintainer:** Pranav Bijwe (sole human author, MIT License).
 - **Gemini 4 Neon:** orchestration, Essential-Ideal Approximate-Unit reduction, isolated 5-Gate Blind Skeptical Referee verification, and the exhaustive pure-state central-support dichotomy repair.
-- **DeepSeek:** Topping–Battaglia annihilator and Edwards open-projection proof assembly, Lean 4 formalization, and verification packaging.
+- **DeepSeek:** Topping–Battaglia annihilator and Edwards open-projection proof assembly, standalone Lean 4 core formalization, and verification packaging.
 
-All mathematical and computational claims are self-contained and backed by the standalone Lean 4.37.1 formalization and exact, replayable verification artifacts in this repository.
+The finite-dimensional and algebraic pillars are machine-checked by the standalone Lean 4.37.1 file and exact rational verifier, while the infinite-dimensional JB/JBW-algebra proof is presented in [`PROOF.md`](PROOF.md).
 
 ## Citation
 
